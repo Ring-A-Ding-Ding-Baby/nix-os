@@ -6,7 +6,6 @@
 }:
 let
   c = config.lib.stylix.colors;
-  u = config.home.username;
   genPalette =
     fmtfun: attrset:
     (lib.concatLines (
@@ -15,14 +14,16 @@ let
       )
     ));
   lazyPluginsLocalPath = ".local/share/nvim/lazy/blink.cmp";
-  userPortals = "/etc/profiles/per-user/${u}/share/xdg-desktop-portal/portals";
-  vscode-extensions = pkgs.symlinkJoin {
-    name = "vscode-extensions";
-    paths = [
-      pkgs.vscode-extensions.vscjava.vscode-java-debug
-      pkgs.vscode-extensions.vadimcn.vscode-lldb
-    ];
-  };
+  vscodeExtensions =
+    with pkgs;
+    symlinkJoin {
+      name = "vscode-extensions";
+      paths = [
+        vscode-extensions.vscjava.vscode-java-debug
+        vscode-extensions.vscjava.vscode-java-test
+        vscode-extensions.vadimcn.vscode-lldb
+      ];
+    };
   hyprDots = pkgs.fetchFromGitHub {
     owner = "Ring-A-Ding-Ding-Baby";
     repo = "hyprdots";
@@ -59,7 +60,7 @@ in
     };
     file = {
       ${lazyPluginsLocalPath}.source = "${pkgs.vimPlugins.blink-cmp}";
-      ".local/share/vscode-extensions".source = "${vscode-extensions}/share/vscode/extensions";
+      ".local/share/vscode-extensions".source = "${vscodeExtensions}/share/vscode/extensions";
       ".config/hypr" = {
         source = hyprDots;
         recursive = true;
@@ -71,9 +72,10 @@ in
     };
     packages = with pkgs; [
       (callPackage ../palantir-java.nix { })
-      discord
-      arp-scan
+      # java-language-server
+      jdt-language-server
       appimage-run
+      arp-scan
       bash-language-server
       bemenu
       bluetuith
@@ -83,6 +85,8 @@ in
       briar-desktop
       brightnessctl
       cmake
+      concord
+      discord
       emacs
       evtest
       fzy
@@ -94,7 +98,6 @@ in
       grim
       hypridle
       hyprpaper
-      jdt-language-server
       kooha
       kotlin-language-server
       libnotify
@@ -125,7 +128,9 @@ in
       system-config-printer
       telegram-desktop
       termshark
+
       tree-sitter
+      typescript-language-server
       unzip
       valgrind
       vlc
@@ -178,23 +183,18 @@ in
       ];
       config.common = {
         default = [ "*" ];
-        "org.freedesktop.impl.portal.FileChooser" = "termfilechooser.portal";
+        "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
       };
     };
-    configFile."systemd/user/xdg-desktop-portal.service.d/override.conf".text = ''
-      [Service]
-      Environment="NIX_XDG_DESKTOP_PORTAL_DIR=${userPortals}"
-    '';
     configFile."xdg-desktop-portal-termfilechooser/config" = {
       force = true;
-      # executable = true;
       text = ''
         [filechooser]
         cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
         default_dir=$HOME
-        env=TERMCMD=wezterm start --class popup --
-        open_mode = suggested
-        save_mode = last
+        env=TERMCMD='${pkgs.wezterm}/bin/wezterm start --always-new-process --class popup --'
+        open_mode=default
+        save_mode=default
       '';
     };
     desktopEntries.yazi = {

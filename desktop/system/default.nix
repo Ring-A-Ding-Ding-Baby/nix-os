@@ -88,7 +88,7 @@
 
   environment = {
     systemPackages = with pkgs; [
-      nix-tree
+      usbutils
       bluez
       clang
       curl
@@ -110,8 +110,10 @@
       man-pages-posix
       mtr
       neovim
+      nix-tree
       openssl
       pwgen
+      rdap
       ripgrep
       tcpdump
       tealdeer

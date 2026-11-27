@@ -5,12 +5,6 @@ let
 in
 {
   services = {
-    avahi = {
-      enable = true;
-      nssmdns4 = true;
-      openFirewall = true;
-    };
-
     unbound = {
       enable = true;
     };

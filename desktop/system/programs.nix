@@ -7,6 +7,9 @@
 }:
 {
   programs = {
+    nix-ld.enable = true;
+    # nix-ld.libraries = with pkgs; [
+    # ];
     screen.enable = true;
     uwsm.enable = true;
     wireshark.enable = true;
