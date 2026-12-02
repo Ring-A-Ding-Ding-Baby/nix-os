@@ -8,8 +8,6 @@
 {
   programs = {
     nix-ld.enable = true;
-    # nix-ld.libraries = with pkgs; [
-    # ];
     screen.enable = true;
     uwsm.enable = true;
     wireshark.enable = true;
@@ -53,8 +51,11 @@
       shellAliases = {
         xo = "xdg-open";
         qute = "qutebrowser --qt-flag disable-gpu &> /dev/null & disown";
-        nixc = "sudo -E zsh -c 'cd /etc/nixos && exec zsh'";
-        nss = "nixos-rebuild switch";
+        nsh = "sudo -E zsh -c 'cd /etc/nixos && exec zsh'";
+        ngl = "nix-env --list-generations -p /nix/var/nix/profiles/system";
+        nrs = "nixos-rebuild switch";
+        ngc = "nix-collect-garbage";
+        ngcd = "nix-collect-garbage -d";
       };
       enableLsColors = true;
       promptInit = ''

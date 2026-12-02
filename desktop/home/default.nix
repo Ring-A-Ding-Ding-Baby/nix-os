@@ -72,8 +72,6 @@ in
     };
     packages = with pkgs; [
       (callPackage ../palantir-java.nix { })
-      # java-language-server
-      jdt-language-server
       appimage-run
       arp-scan
       bash-language-server
@@ -98,6 +96,8 @@ in
       grim
       hypridle
       hyprpaper
+      jdt-language-server
+      pyright
       kooha
       kotlin-language-server
       libnotify
@@ -128,7 +128,6 @@ in
       system-config-printer
       telegram-desktop
       termshark
-
       tree-sitter
       typescript-language-server
       unzip
@@ -142,7 +141,6 @@ in
       wezterm
       wiremix
       wlogout
-      yazi
       zenity
       zip
     ];
@@ -215,12 +213,14 @@ in
       enable = true;
       defaultApplications = {
         "inode/directory" = [ "yazi.desktop" ];
-        "text/html" = "org.qutebrowser.qutebrowser.desktop";
-        "x-scheme-handler/http" = "org.qutebrowser.qutebrowser.desktop";
-        "x-scheme-handler/https" = "org.qutebrowser.qutebrowser.desktop";
-        "x-scheme-handler/about" = "org.qutebrowser.qutebrowser.desktop";
-        "x-scheme-handler/unknown" = "org.qutebrowser.qutebrowser.desktop";
-        "application/pdf" = "com.github.johnfactotum.Foliate.desktop";
+        "text/html" = [ "org.qutebrowser.qutebrowser.desktop" ];
+        "x-scheme-handler/http" = [ "org.qutebrowser.qutebrowser.desktop" ];
+        "x-scheme-handler/https" = [ "org.qutebrowser.qutebrowser.desktop" ];
+        "x-scheme-handler/about" = [ "org.qutebrowser.qutebrowser.desktop" ];
+        "x-scheme-handler/unknown" = [ "org.qutebrowser.qutebrowser.desktop" ];
+        "application/pdf" = [ "com.github.johnfactotum.Foliate.desktop" ];
+        "video/*" = [ "vlc.desktop" ];
+        "audio/*" = [ "vlc.desktop" ];
       };
     };
   };

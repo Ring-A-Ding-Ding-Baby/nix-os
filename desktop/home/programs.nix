@@ -16,7 +16,33 @@
     };
     qutebrowser = {
       enable = true;
-      loadAutoconfig = true;
+      # loadAutoconfig = true;
+      searchEngines = {
+        DEFAULT = "https://google.com/search?q={}";
+        dd = "https://duckduckgo.com/?q={}";
+        mvn = "https://mvnrepository.com/search?q={}";
+        nixpkgs = "https://search.nixos.org/packages?channel=unstable&query={}";
+        nixwiki = "https://nixos.wiki/index.php?search={}";
+        wp = "https://en.wikipedia.org/w/index.php?search={}";
+      };
+
+      settings = {
+        scrolling.smooth = true;
+        tabs.show = "switching";
+        statusbar.show = "in-mode";
+        url.start_pages = "https://никспобеда.рф";
+        fileselect.handler = "external";
+        fileselect.single_file.command = [
+          "wezterm"
+          "start"
+          "--always-new-process"
+          "--class"
+          "popup"
+          "yazi"
+          "--chooser-file"
+          "{}"
+        ];
+      };
     };
     neovim = {
       enable = true;
@@ -78,6 +104,42 @@
     yazi = {
       enable = true;
       enableZshIntegration = true;
+      keymap = {
+        mgr.prepend_keymap = [
+          {
+            run = ''search --via=fd --args="--no-ignore"'';
+            on = [ "n" ];
+            desc = "FUCK GIT IGNORE";
+          }
+        ];
+      };
+      settings = {
+        opener = {
+          xdg-open = [
+            {
+              run = "xdg-open %s1";
+              orphan = true;
+              desc = "xdg-open";
+            }
+          ];
+          editor = [
+            {
+              run = "$EDITOR %s";
+              block = true;
+              desc = "edit";
+            }
+          ];
+        };
+        open.prepend_rules = [
+          {
+            mime = "text/*";
+            use = [
+              "xdg-open"
+              "editor"
+            ];
+          }
+        ];
+      };
     };
 
     wlogout.enable = true;
