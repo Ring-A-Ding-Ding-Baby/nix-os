@@ -12,11 +12,18 @@
   ];
 
   boot = {
+    plymouth.enable = true;
     loader = {
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
     };
     kernelPackages = pkgs.linuxPackages_latest;
+    kernelParams = [
+      "quiet"
+      "udev.log_level=3"
+      "systemd.show_status=false"
+    ];
+    consoleLogLevel = 3;
   };
 
   i18n = {

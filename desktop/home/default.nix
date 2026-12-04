@@ -220,6 +220,7 @@ in
         "x-scheme-handler/about" = [ "org.qutebrowser.qutebrowser.desktop" ];
         "x-scheme-handler/unknown" = [ "org.qutebrowser.qutebrowser.desktop" ];
         "application/pdf" = [ "com.github.johnfactotum.Foliate.desktop" ];
+        "image/*" = [ "org.qutebrowser.qutebrowser.desktop" ];
         "video/*" = [ "vlc.desktop" ];
         "audio/*" = [ "vlc.desktop" ];
       };
