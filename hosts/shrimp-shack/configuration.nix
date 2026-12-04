@@ -11,9 +11,11 @@
 
   users.users = {
     root.openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIItOWAAC9pQixlrPyMX1Y9VHBXpvBRCh0E0q0DL+H9oZ root@agent-blue"
     ];
 
     ${userName}.openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIUrVYsbOk82sZ5wS6LfYoE3nnF8fEhmvEaCHRDyL4El blue@agent-blue"
     ];
   };
 
@@ -32,9 +34,8 @@
 
   nix.sshServe = {
     enable = true;
-
     keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM33F9V7p9xg4nsxo7c8kDvx/UzY6H1VdDVkULZp3bMS root@agent-blue"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIItOWAAC9pQixlrPyMX1Y9VHBXpvBRCh0E0q0DL+H9oZ root@agent-blue"
     ];
   };
 
