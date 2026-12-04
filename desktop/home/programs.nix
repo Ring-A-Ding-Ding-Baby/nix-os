@@ -28,6 +28,7 @@
 
       settings = {
         scrolling.smooth = true;
+        content.autoplay = false;
         tabs.show = "switching";
         statusbar.show = "in-mode";
         url.start_pages = "https://никспобеда.рф";

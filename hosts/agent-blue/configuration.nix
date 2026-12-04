@@ -7,6 +7,7 @@
   hostName,
   config,
   lib,
+  userName,
   ...
 }:
 
@@ -15,10 +16,34 @@
     inherit hostName;
   };
 
+  users.users = {
+    root.openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHpEz+wlysMcbWTztLqLFJqq/uj/IhOqdP0BI0Duukiq root@shrimp-shack"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMZ1i9DZrhsnlYW1pPA+YP1BLc2/1gD961nmnua70w3N root@shrimp-shack"
+    ];
+
+    ${userName}.openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMInp2eAInMxk/zXRR+zzQCnQPdKlEeLm4rG1qTVbokJ shrimp@shrimp-shack"
+    ];
+  };
+
+  programs.ssh = {
+    startAgent = true;
+    extraConfig = "
+       Host github.com
+	     User git 
+       IdentityFile ~/.ssh/root@github
+
+       Host shrimp-shack.lan
+	     User root 
+       IdentityFile ~/.ssh/root@shrimp-shack
+      ";
+  };
+
   nix.sshServe = {
     enable = true;
     keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK6OZ3Xwb+Cl57q8xoDC2pr9GMRRupLtucqUWnjZJXBu ebachvictor@gmail.com"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHpEz+wlysMcbWTztLqLFJqq/uj/IhOqdP0BI0Duukiq root@shrimp-shack"
     ];
   };
 
