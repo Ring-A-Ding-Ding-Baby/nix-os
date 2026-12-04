@@ -33,15 +33,6 @@
     };
     ssh = {
       startAgent = true;
-      extraConfig = "
-       Host github.com
-	     User git 
-       IdentityFile ~/.ssh/id_ed25519
-
-       Host agent-blue.lan
-	     User root 
-       IdentityFile ~/.ssh/root@agent-blue.lan
-      ";
     };
     zsh = {
       enable = true;

@@ -19,9 +19,7 @@
     ];
   };
 
-  programs.ssh = {
-    startAgent = true;
-    extraConfig = "
+  programs.ssh.extraConfig = "
        Host github.com
 	     User git 
        IdentityFile ~/.ssh/root@github
@@ -30,7 +28,6 @@
 	     User root 
        IdentityFile ~/.ssh/root@agent-blue
       ";
-  };
 
   nix.sshServe = {
     enable = true;

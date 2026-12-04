@@ -19,7 +19,6 @@
   users.users = {
     root.openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHpEz+wlysMcbWTztLqLFJqq/uj/IhOqdP0BI0Duukiq root@shrimp-shack"
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMZ1i9DZrhsnlYW1pPA+YP1BLc2/1gD961nmnua70w3N root@shrimp-shack"
     ];
 
     ${userName}.openssh.authorizedKeys.keys = [
@@ -27,9 +26,7 @@
     ];
   };
 
-  programs.ssh = {
-    startAgent = true;
-    extraConfig = "
+  programs.ssh.extraConfig = "
        Host github.com
 	     User git 
        IdentityFile ~/.ssh/root@github
@@ -38,7 +35,6 @@
 	     User root 
        IdentityFile ~/.ssh/root@shrimp-shack
       ";
-  };
 
   nix.sshServe = {
     enable = true;
