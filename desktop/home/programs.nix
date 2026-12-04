@@ -16,7 +16,7 @@
     };
     qutebrowser = {
       enable = true;
-      # loadAutoconfig = true;
+      loadAutoconfig = false;
       searchEngines = {
         DEFAULT = "https://google.com/search?q={}";
         dd = "https://duckduckgo.com/?q={}";
@@ -44,6 +44,7 @@
         ];
       };
     };
+
     neovim = {
       enable = true;
       withRuby = true;

@@ -56,6 +56,7 @@ in
       "$HOME/.local/bin"
     ];
     sessionVariables = {
+      VISUAL = "emacs";
       NIXOS_OZONE_WL = "1";
     };
     file = {
@@ -89,13 +90,14 @@ in
       evtest
       fzy
       gdb
-      gdb
       git-filter-repo
       gnupg
       gpg-tui
       grim
       hypridle
+      lldb
       hyprpaper
+      clang-tools
       jdt-language-server
       pyright
       kooha
@@ -118,7 +120,6 @@ in
       pinentry-bemenu
       playerctl
       ppsspp
-      prismlauncher
       protontricks
       python3
       qbittorrent
