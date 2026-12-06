@@ -51,6 +51,21 @@
     ];
   };
 
+  services.icecream = {
+    daemon = {
+      enable = true;
+      user = "root"; # Set to root to enable receive of remote compile environments.
+      netName = "shrimp-shack-daemon";
+      openFirewall = true;
+      openBroadcast = true;
+    };
+    #this host acts as the Coordinator
+    scheduler = {
+      enable = true;
+      openFirewall = true;
+    };
+  };
+
   hardware = {
     xpadneo.enable = true;
     graphics = {

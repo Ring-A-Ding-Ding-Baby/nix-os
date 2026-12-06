@@ -12,7 +12,14 @@
   ];
 
   boot = {
-    plymouth.enable = true;
+    plymouth = {
+      enable = true;
+      theme = "cross_hud";
+      themePackages = with pkgs; [
+        adi1090x-plymouth-themes
+      ];
+
+    };
     loader = {
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
@@ -117,6 +124,7 @@
       man-pages-posix
       mtr
       neovim
+      nixd
       nix-tree
       openssl
       pwgen
@@ -126,7 +134,6 @@
       tealdeer
       traceroute
       tree
-      tuigreet
       wget
       whois
       wifitui

@@ -1,14 +1,9 @@
 { pkgs, lib, ... }:
-let
-  tuigreet = "${pkgs.tuigreet}/bin/tuigreet";
-  uwsm = "${pkgs.uwsm}/bin/uwsm";
-in
 {
   services = {
     unbound = {
       enable = true;
     };
-
     resolved = {
       enable = true;
       settings = {
@@ -18,15 +13,12 @@ in
         };
       };
     };
-
     automatic-timezoned.enable = true;
-
     xserver.xkb = {
       layout = "us, ru";
       variant = "grp:super_space_toggle";
       options = "caps:none";
     };
-
     keyd = {
       enable = true;
       keyboards = {
@@ -41,18 +33,15 @@ in
         };
       };
     };
-
-    greetd = {
+    greetd.enable = true;
+    displayManager = {
       enable = true;
-      useTextGreeter = true;
-      settings = {
-        default_session = {
-          user = "greeter";
-          command = "${tuigreet} --remember --time " + "--cmd '${uwsm} start hyprland-uwsm.desktop'";
-        };
+      defaultSession = "hyprland-uwsm";
+      dux-greeter = {
+        enable = true;
+        compositor.name = "hyprland";
       };
     };
-    # Enable CUPS to print documents.
     printing.enable = true;
     printing.drivers = with pkgs; [
       epson-201401w
@@ -60,16 +49,11 @@ in
       epson-escpr2
     ];
 
-    # Enable sound with pipewire.
     pulseaudio.enable = false;
     pipewire = {
       enable = true;
       audio.enable = true;
-      # alsa.enable = true;
-      # alsa.support32Bit = true;
       pulse.enable = true;
-      # jack.enable = true;
-
     };
     upower.enable = true;
 

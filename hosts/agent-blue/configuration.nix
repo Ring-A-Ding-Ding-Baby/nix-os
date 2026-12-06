@@ -48,6 +48,16 @@
     enable32Bit = true;
   };
 
+  services.icecream = {
+    daemon = {
+      enable = true;
+      user = "root"; # Set to root to enable receive of remote compile environments.
+      netName = "agent-blue-daemon";
+      openFirewall = true;
+      openBroadcast = true;
+    };
+  };
+
   services.xserver.videoDrivers = [ "nvidia" ];
 
   hardware.xpadneo.enable = true;

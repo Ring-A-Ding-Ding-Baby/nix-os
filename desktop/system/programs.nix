@@ -46,11 +46,10 @@
       shellAliases = {
         xo = "xdg-open";
         qute = "qutebrowser --qt-flag disable-gpu &> /dev/null & disown";
-        nsh = "sudo -E zsh -c 'cd /etc/nixos && exec zsh'";
         ngl = "nix-env --list-generations -p /nix/var/nix/profiles/system";
-        nrs = "nixos-rebuild switch";
-        ngc = "nix-collect-garbage";
-        ngcd = "nix-collect-garbage -d";
+        nrs = "sudo nixos-rebuild switch --flake ~/nixos";
+        ngc = "sudo nix-collect-garbage";
+        ngcd = "sudo nix-collect-garbage -d";
       };
       enableLsColors = true;
       promptInit = ''

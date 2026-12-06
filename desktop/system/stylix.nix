@@ -7,7 +7,9 @@ in
     enable = true;
     base16Scheme = "${pkgs.base16-schemes}/share/themes/darkmoss.yaml";
     autoEnable = true;
-
+    targets = {
+      plymouth.enable = false;
+    };
     fonts = {
       serif = {
         package = font;
