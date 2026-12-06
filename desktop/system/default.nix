@@ -102,6 +102,7 @@
 
   environment = {
     systemPackages = with pkgs; [
+      icecream
       usbutils
       bluez
       clang
