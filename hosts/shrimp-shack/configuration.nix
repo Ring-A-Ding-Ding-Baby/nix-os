@@ -55,7 +55,6 @@
     daemon = {
       enable = true;
       user = "root"; # Set to root to enable receive of remote compile environments.
-      netName = "shrimp-shack-daemon";
       openFirewall = true;
       openBroadcast = true;
     };
