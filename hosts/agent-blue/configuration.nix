@@ -49,6 +49,7 @@
     daemon = {
       enable = true;
       user = "root"; # Set to root to enable receive of remote compile environments.
+      schedulerHost = "shrimp-shack.lan";
       openFirewall = true;
       openBroadcast = true;
     };
