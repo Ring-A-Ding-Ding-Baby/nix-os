@@ -21,8 +21,7 @@ nixpkgs.lib.nixosSystem {
     ++ [
       (import ./system)
       {
-        nixpkgs.overlays = overlays ++ [
-
+        nixpkgs.overlays = [
           waybar-module-music.overlays.default
           (final: prev: {
             base16-schemes = prev.base16-schemes.overrideAttrs (oldAttrs: {
@@ -69,7 +68,8 @@ nixpkgs.lib.nixosSystem {
             #   }
             # );
           })
-        ];
+        ]
+        ++ overlays;
       }
       stylix.nixosModules.stylix
       home-manager.nixosModules.home-manager

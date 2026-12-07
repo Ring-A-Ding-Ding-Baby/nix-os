@@ -23,15 +23,13 @@
     ];
   };
 
-  programs.ssh.extraConfig = "
-       Host github.com
-	     User git 
-       IdentityFile ~/.ssh/root@github
-
-       Host shrimp-shack.lan
-	     User root 
-       IdentityFile ~/.ssh/root@shrimp-shack
-      ";
+  programs.ssh.hosts = {
+    "shrimp-shack.lan" = {
+      User = "root";
+      IdentityFile = "~/.ssh/root@shrimp-shack";
+      order = 550;
+    };
+  };
 
   nix.sshServe = {
     enable = true;

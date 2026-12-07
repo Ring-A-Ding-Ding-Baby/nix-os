@@ -56,11 +56,7 @@
     {
       formatter."${system}" = (import nixpkgs { inherit system; }).nixfmt-tree;
       nixosConfigurations =
-        mkDesktop system "shrimp-shack" "shrimp"
-          [
-            (import ./hosts/shrimp-shack)
-          ]
-          [ nix.overlays.default ]
-        // mkDesktop system "agent-blue" "blue" [ (import ./hosts/agent-blue) ] [ ];
+        mkDesktop system "shrimp-shack" "shrimp" [ (import ./hosts/shrimp-shack) ] [ nix.overlays.default ]
+        // mkDesktop system "agent-blue" "blue" [ (import ./hosts/agent-blue) ] [ nix.overlays.default ];
     };
 }

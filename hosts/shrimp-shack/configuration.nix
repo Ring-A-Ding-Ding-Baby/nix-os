@@ -19,15 +19,13 @@
     ];
   };
 
-  programs.ssh.extraConfig = "
-       Host github.com
-	     User git 
-       IdentityFile ~/.ssh/root@github
-
-       Host agent-blue.lan
-	     User root 
-       IdentityFile ~/.ssh/root@agent-blue
-      ";
+  programs.ssh.hosts = {
+    "agent-blue.lan" = {
+      User = "root";
+      IdentityFile = "~/.ssh/root@agent-blue";
+      order = 550;
+    };
+  };
 
   nix.sshServe = {
     enable = true;

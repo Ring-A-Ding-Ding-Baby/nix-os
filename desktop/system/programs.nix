@@ -30,10 +30,25 @@
     };
     git = {
       enable = true;
+      config = {
+        init.defaultBranch = "main";
+        user = {
+          email = "ebachvictor@gmail.com";
+          name = "Ring-A-Ding-Ding-Baby";
+        };
+        pull.rebase = true;
+      };
       config.gpg.format = "ssh";
     };
     ssh = {
       startAgent = true;
+      hosts = {
+        "github.com" = {
+          User = "git";
+          IdentityFile = "~/.ssh/github";
+          order = 500;
+        };
+      };
     };
     zsh = {
       enable = true;

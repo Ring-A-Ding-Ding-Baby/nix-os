@@ -57,11 +57,21 @@
     git = {
       enable = true;
       settings = {
+        init.defaultBranch = "main";
         user = {
           email = "ebachvictor@gmail.com";
           name = "Ring-A-Ding-Ding-Baby";
         };
         pull.rebase = true;
+      };
+    };
+    ssh = {
+      settings = {
+        "github.com" = {
+          HostName = "github.com";
+          User = "git";
+          IdentityFile = "~/.ssh/github";
+        };
       };
     };
     diff-highlight = {
