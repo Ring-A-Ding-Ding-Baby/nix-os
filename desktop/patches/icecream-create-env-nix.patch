@@ -1,0 +1,17 @@
+--- a/client/icecc-create-env.in
++++ b/client/icecc-create-env.in
+@@ -562,13 +562,7 @@
+    done
+ fi
+ 
+-md5sum=NONE
+-for file in /usr/bin/md5sum /bin/md5 /usr/bin/md5 /sbin/md5; do
+-   if test -x $file; then
+-	md5sum=$file
+-        break
+-   fi
+-done
++md5sum=$(command -v md5sum || command -v md5 || true)
+ 
+ # now sort the files in order to make the md5sums independent
+ # of ordering

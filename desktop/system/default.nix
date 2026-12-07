@@ -141,6 +141,7 @@
       wireshark
       wl-clipboard
       zig
+      icemon
     ];
 
     pathsToLink = [

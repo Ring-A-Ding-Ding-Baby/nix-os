@@ -48,6 +48,11 @@ nixpkgs.lib.nixosSystem {
                 };
               };
             };
+            icecream = prev.icecream.overrideAttrs (oldAttrs: {
+              patches = (oldAttrs.patches or [ ]) ++ [
+                ./patches/icecream-create-env-nix.patch
+              ];
+            });
             # jdt-language-server = prev.jdt-language-server.overrideAttrs (
             #   oldAttrs:
             #   let

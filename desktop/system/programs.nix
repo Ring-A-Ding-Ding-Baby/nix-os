@@ -1,13 +1,14 @@
 {
   pkgs,
-  config,
-  hyprland,
   hyprPkgs,
   ...
 }:
 {
   programs = {
-    nix-ld.enable = true;
+    nix-ld = {
+      enable = true;
+      # libraries = with pkgs; [ coreutils ];
+    };
     screen.enable = true;
     uwsm.enable = true;
     wireshark.enable = true;

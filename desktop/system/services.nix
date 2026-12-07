@@ -68,7 +68,13 @@
     };
   };
   systemd.services = {
-    libretranslate.wantedBy = lib.mkForce [ ];
+    # libretranslate.wantedBy = lib.mkForce [ ];
     cups.wantedBy = lib.mkForce [ ];
+    icecc-daemon = {
+      path = with pkgs; [
+        file
+        coreutils
+      ];
+    };
   };
 }
