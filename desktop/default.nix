@@ -1,6 +1,5 @@
 {
   nixpkgs,
-  waybar-module-music,
   stylix,
   inputs,
   home-manager,
@@ -22,7 +21,6 @@ nixpkgs.lib.nixosSystem {
       (import ./system)
       {
         nixpkgs.overlays = [
-          waybar-module-music.overlays.default
           (final: prev: {
             base16-schemes = prev.base16-schemes.overrideAttrs (oldAttrs: {
               src = final.fetchFromGitHub {
@@ -52,21 +50,6 @@ nixpkgs.lib.nixosSystem {
                 ./patches/icecream-create-env-nix.patch
               ];
             });
-            # jdt-language-server = prev.jdt-language-server.overrideAttrs (
-            #   oldAttrs:
-            #   let
-            #     version = "1.62.0";
-            #     timestamp = "202610131109";
-            #   in
-            #   {
-            #     inherit version;
-            #
-            #     src = prev.fetchurl {
-            #       url = "https://download.eclipse.org/jdtls/milestones/${version}/jdt-language-server-${version}-${timestamp}.tar.gz";
-            #       hash = "sha256-9Yfa/YQQYzwsK/AF6FOiu7A83e6Ikz1Jv+bZyxzwk0I=";
-            #     };
-            #   }
-            # );
           })
         ]
         ++ overlays;
@@ -75,10 +58,23 @@ nixpkgs.lib.nixosSystem {
       home-manager.nixosModules.home-manager
       {
         home-manager = {
+          sharedModules = [
+            ../home-manager/modules/browser.nix
+            ../home-manager/modules/dev.nix
+            ../home-manager/modules/editors.nix
+            ../home-manager/modules/git.nix
+            ../home-manager/modules/packages.nix
+            ../home-manager/modules/programs.nix
+            ../home-manager/modules/shell.nix
+            ../home-manager/modules/ssh.nix
+            ../home-manager/modules/styling.nix
+            ../home-manager/modules/window-manager.nix
+            ../home-manager/modules/xdg.nix
+          ];
           extraSpecialArgs = inputs;
           useGlobalPkgs = true;
           useUserPackages = true;
-          users.${userName} = import ./home;
+          users.${userName} = import ../home-manager/users/${userName}.nix;
           backupFileExtension = "bkp";
         };
       }

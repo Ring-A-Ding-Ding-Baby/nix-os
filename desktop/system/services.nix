@@ -1,4 +1,9 @@
-{ pkgs, lib, ... }:
+{
+  pkgs,
+  lib,
+  userName,
+  ...
+}:
 {
   services = {
     unbound = {
@@ -40,6 +45,7 @@
       dux-greeter = {
         enable = true;
         compositor.name = "hyprland";
+        configHome = "/home/${userName}";
       };
     };
     printing.enable = true;

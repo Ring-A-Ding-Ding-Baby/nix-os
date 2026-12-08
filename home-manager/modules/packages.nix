@@ -1,0 +1,54 @@
+{ pkgs, ... }: {
+  home.packages = with pkgs; [
+    (callPackage ../../call-pkgs/palantir-java.nix { })
+    appimage-run
+    bash-language-server
+    bluetuith
+    brave
+    breakpointHook
+    breakpointHookCntr
+    brightnessctl
+    clang-tools
+    cmake
+    concord
+    emacs
+    fzy
+    gdb
+    git-filter-repo
+    gnupg
+    gpg-tui
+    grim
+    jdt-language-server
+    kooha
+    kotlin-language-server
+    lldb
+    lombok
+    lua
+    lua-language-server
+    maven
+    nixd
+    nixfmt
+    npins
+    p7zip
+    pass
+    pinentry-bemenu
+    playerctl
+    protontricks
+    pyright
+    python3
+    qbittorrent
+    slurp
+    spring-boot-cli
+    stylua
+    system-config-printer
+    telegram-desktop
+    termshark
+    tree-sitter
+    typescript-language-server
+    unzip
+    vlc
+    vulkan-tools
+    wiremix
+    zip
+  ];
+}

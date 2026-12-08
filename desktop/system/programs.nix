@@ -18,6 +18,10 @@
       package = hyprPkgs.hyprland;
       portalPackage = hyprPkgs.xdg-desktop-portal-hyprland;
     };
+    dux-shell = {
+      enable = true;
+      systemd.enable = true;
+    };
     neovim = {
       enable = true;
       defaultEditor = true;
