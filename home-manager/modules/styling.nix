@@ -23,8 +23,8 @@ in
     x11.enable = true;
   };
   stylix = {
-    enable = true;
-    autoEnable = true;
+    enable = false;
+    autoEnable = false;
     polarity = "dark";
     targets = {
       hyprlock.enable = false;

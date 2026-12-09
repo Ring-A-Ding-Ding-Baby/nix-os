@@ -26,11 +26,12 @@
       source = pkgs.fetchFromGitHub {
         owner = "Ring-A-Ding-Ding-Baby";
         repo = "hyprdots";
-        rev = "b2448dc5bd8b7b838a1eef7b43bff9da4fd8abcf";
-        hash = "sha256-kG819HehggVxrHsH5cuPhPv4f/5z+4R8WIOCim/M+ps=";
+        rev = "5b08a51f4fa111af0e27c0ad0925a01b144d1d33";
+        hash = "sha256-UlQEZxBACKBhDUiPG3ONFONe/mdCIx3NblGFbbfIVW0=";
       };
       recursive = true;
     };
+    ".config/matugen/".source = ../matugen;
     ".config/dms/config.d/settings.json".source = ../dms/settings.json;
   };
 }

@@ -11,7 +11,7 @@
     clang-tools
     cmake
     concord
-    emacs
+    emacs-pgtk
     fzy
     gdb
     git-filter-repo

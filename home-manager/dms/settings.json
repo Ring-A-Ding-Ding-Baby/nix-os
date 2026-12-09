@@ -4,7 +4,7 @@
   ],
   "configVersion": 50,
   "foregroundLayerTransparency": 0.82,
-  "popupTransparency": 0.01,
+  "popupTransparency": 0.5,
   "blurBorderEnabled": false,
   "blurBorderOpacity": 0,
   "blurEnabled": true,
@@ -20,7 +20,7 @@
   "wallpaperFillMode": "Fill",
   "currentThemeName": "dynamic",
   "currentThemeCategory": "dynamic",
-  "matugenScheme": "scheme-content",
+  "matugenScheme": "scheme-smart",
   "matugenSpec": "2021",
   "matugenSourceMode": "dominant",
   "focusRingEnabled": true,
@@ -40,10 +40,7 @@
       ],
       "showOnLastDisplay": false,
       "leftWidgets": [
-        {
-          "id": "launcherButton",
-          "enabled": false
-        },
+        "controlCenterButton",
         {
           "id": "workspaceSwitcher",
           "enabled": true,
@@ -79,6 +76,10 @@
         {
           "id": "systemTray",
           "enabled": true
+        },
+        {
+          "id": "notificationButton",
+          "enabled": true
         }
       ],
       "centerWidgets": [
@@ -95,7 +96,6 @@
         }
       ],
       "rightWidgets": [
-        "notificationButton",
         {
           "id": "sysmon",
           "enabled": true,
@@ -114,19 +114,24 @@
               "device": "memory",
               "graph": false,
               "on": true,
+              "percent": false,
               "vals": [
-                "used"
+                "used",
+                "swap"
               ]
-            },
-            {
-              "device": "disk",
-              "diskMode": 2,
-              "graph": false,
-              "on": false,
-              "vals": [
-                "space"
-              ]
-            },
+            }
+          ],
+          "separator": "dot",
+          "style": "ring",
+          "label": "icon",
+          "colorMode": "primary",
+          "popout": "processes",
+          "overflowMode": "bar"
+        },
+        {
+          "id": "sysmon",
+          "enabled": true,
+          "metrics": [
             {
               "compact": true,
               "device": "net",
@@ -138,12 +143,8 @@
               ]
             }
           ],
-          "separator": "dot",
           "style": "icon",
-          "label": "none",
-          "colorMode": "primary",
-          "popout": "overview",
-          "overflowMode": "bar"
+          "label": "none"
         },
         {
           "id": "battery",
@@ -186,8 +187,7 @@
           "clockShowTimezone": false,
           "clockCompactMode": true,
           "overflowMode": "bar"
-        },
-        "controlCenterButton"
+        }
       ],
       "spacing": 0,
       "innerPadding": 2,
@@ -198,7 +198,7 @@
       "bottomGap": 0,
       "attachToScreenEdge": true,
       "followInterfaceStyle": false,
-      "transparency": 0.01,
+      "transparency": 0.5,
       "surfaceColor": "default",
       "surfaceCustomColor": "#6750A4",
       "widgetFollowInterfaceStyle": true,
@@ -751,5 +751,24 @@
   "hyprlandWobbleEnabled": false,
   "hyprlandMotionBlurEnabled": false,
   "hyprlandGroupbarBlur": false,
-  "matugenTemplateEmacs": true
-}
+  "matugenTemplateEmacs": true,
+  "launcherUseOverlayLayer": false,
+  "lockBeforeSuspend": true,
+  "density": "comfortable",
+  "scrollbarsEnabled": true,
+  "switchStateIcons": false,
+  "notificationOverlayEnabled": true,
+  "osdAlwaysShowValue": false,
+  "showWeekNumber": false,
+  "terminalPalette": "low",
+  "batteryNotifyLow": true,
+  "useAutoLocation": true,
+  "windSpeedUnit": "ms",
+  "hyprlandBlurProportional": true,
+  "hyprlandBlurAuroraIntensity": 35,
+  "hyprlandBlurAuroraSpeed": 1,
+  "hyprlandBlurHazeIntensity": 100,
+  "hyprlandBlurHazeIridescence": 0,
+  "hyprlandBlurHeatShimmerSpeed": 5,
+  "hyprlandBlurRippleStrength": 32,
+  "hyprlandBlurAcrylicClarity": 67

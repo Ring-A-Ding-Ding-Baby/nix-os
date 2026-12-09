@@ -6,7 +6,7 @@ in
   stylix = {
     enable = true;
     base16Scheme = "${pkgs.base16-schemes}/share/themes/darkmoss.yaml";
-    autoEnable = true;
+    autoEnable = false;
     targets = {
       plymouth.enable = false;
     };
