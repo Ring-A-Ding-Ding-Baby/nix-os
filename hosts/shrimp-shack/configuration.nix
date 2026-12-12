@@ -49,6 +49,8 @@
     ];
   };
 
+  services.fprintd.enable = true;
+
   services.icecream = {
     daemon = {
       enable = true;

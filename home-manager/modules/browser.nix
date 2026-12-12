@@ -17,6 +17,27 @@
       statusbar.show = "in-mode";
       url.start_pages = "https://никспобеда.рф";
       fileselect.handler = "external";
+
+      fileselect.multiple_files.command = [
+        "wezterm"
+        "start"
+        "--always-new-process"
+        "--class"
+        "popup"
+        "yazi"
+        "--chooser-file"
+        "{}"
+      ];
+      fileselect.folder.command = [
+        "wezterm"
+        "start"
+        "--always-new-process"
+        "--class"
+        "popup"
+        "yazi"
+        "--cwd-file"
+        "{}"
+      ];
       fileselect.single_file.command = [
         "wezterm"
         "start"

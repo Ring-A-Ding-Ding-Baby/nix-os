@@ -6,6 +6,7 @@
     bluetuith
     brave
     breakpointHook
+    xterm
     breakpointHookCntr
     brightnessctl
     clang-tools
@@ -14,6 +15,7 @@
     emacs-pgtk
     fzy
     gdb
+    ghostty
     git-filter-repo
     gnupg
     gpg-tui

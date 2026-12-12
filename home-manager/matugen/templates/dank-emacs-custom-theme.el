@@ -22,95 +22,95 @@
 
 ;; Define all the color variables (replaced by template processor)
 (let* ((bg "{{colors.background.default.hex}}")
-      (err "{{dank16.color1.default.hex}}")  ; Red from dank16
-      (err-container "{{colors.error_container.default.hex}}")
-      (on-background "{{colors.on_background.default.hex}}")
-      (on-err "{{colors.on_error.default.hex}}")
-      (on-err-container "{{colors.on_error_container.default.hex}}")
-      (on-primary "{{colors.on_primary.default.hex}}")
-      (on-primary-container "{{colors.on_primary_container.default.hex}}")
-      (on-secondary "{{colors.on_secondary.default.hex}}")
-      (on-secondary-container "{{colors.on_secondary_container.default.hex}}")
-      (on-surface "{{colors.on_surface.default.hex}}")
-      (on-surface-variant "{{colors.on_surface_variant.default.hex}}")
-      (on-tertiary "{{colors.on_tertiary.default.hex}}")
-      (on-tertiary-container "{{colors.on_tertiary_container.default.hex}}")
-      (outline-color "{{colors.outline.default.hex}}")
-      (outline-variant "{{colors.outline_variant.default.hex}}")
-      (primary "{{colors.primary.default.hex}}")
-      (primary-container "{{colors.primary_container.default.hex}}")
-      (secondary "{{colors.secondary.default.hex}}")
-      (secondary-container "{{colors.secondary_container.default.hex}}")
-      (shadow "{{colors.shadow.default.hex}}")
-      (surface "{{colors.surface.default.hex}}")
-      (surface-container "{{colors.surface_container_high.default.hex}}")
-      (surface-container-high "{{colors.surface_container_highest.default.hex}}")
-      (surface-container-highest "{{colors.surface_container_high.default.hex}}")
-      (surface-container-low "{{colors.surface_container_low.default.hex}}")
-      (surface-container-lowest "{{colors.surface_container_lowest.default.hex}}")
-      (surface-variant "{{colors.surface_variant.default.hex}}")
-      (tertiary "{{colors.tertiary.default.hex}}")
-      (tertiary-container "{{colors.tertiary_container.default.hex}}")
+       (err "{{dank16.color1.default.hex}}")  ; Red from dank16
+       (err-container "{{colors.error_container.default.hex}}")
+       (on-background "{{colors.on_background.default.hex}}")
+       (on-err "{{colors.on_error.default.hex}}")
+       (on-err-container "{{colors.on_error_container.default.hex}}")
+       (on-primary "{{colors.on_primary.default.hex}}")
+       (on-primary-container "{{colors.on_primary_container.default.hex}}")
+       (on-secondary "{{colors.on_secondary.default.hex}}")
+       (on-secondary-container "{{colors.on_secondary_container.default.hex}}")
+       (on-surface "{{colors.on_surface.default.hex}}")
+       (on-surface-variant "{{colors.on_surface_variant.default.hex}}")
+       (on-tertiary "{{colors.on_tertiary.default.hex}}")
+       (on-tertiary-container "{{colors.on_tertiary_container.default.hex}}")
+       (outline-color "{{colors.outline.default.hex}}")
+       (outline-variant "{{colors.outline_variant.default.hex}}")
+       (primary "{{colors.primary.default.hex}}")
+       (primary-container "{{colors.primary_container.default.hex}}")
+       (secondary "{{colors.secondary.default.hex}}")
+       (secondary-container "{{colors.secondary_container.default.hex}}")
+       (shadow "{{colors.shadow.default.hex}}")
+       (surface "{{colors.surface.default.hex}}")
+       (surface-container "{{colors.surface_container_high.default.hex}}")
+       (surface-container-high "{{colors.surface_container_highest.default.hex}}")
+       (surface-container-highest "{{colors.surface_container_high.default.hex}}")
+       (surface-container-low "{{colors.surface_container_low.default.hex}}")
+       (surface-container-lowest "{{colors.surface_container_lowest.default.hex}}")
+       (surface-variant "{{colors.surface_variant.default.hex}}")
+       (tertiary "{{colors.tertiary.default.hex}}")
+       (tertiary-container "{{colors.tertiary_container.default.hex}}")
 
-      ;; Enhanced dank16 colors for better syntax highlighting
-      (dank-red "{{dank16.color1.default.hex}}")          ; Bright red
-      (dank-red-alt "{{dank16.color9.default.hex}}")      ; Alternative red
-      (dank-green "{{dank16.color2.default.hex}}")        ; Vibrant green
-      (dank-green-bright "{{dank16.color10.default.hex}}") ; Bright green
-      (dank-yellow "{{dank16.color3.default.hex}}")       ; Warm yellow
-      (dank-yellow-bright "{{dank16.color11.default.hex}}") ; Bright yellow
-      (dank-blue "{{dank16.color4.default.hex}}")         ; Blue-green
-      (dank-magenta "{{dank16.color5.default.hex}}")      ; Teal-magenta
-      (dank-cyan "{{dank16.color6.default.hex}}")         ; Bright cyan
-      (dank-cyan-bright "{{dank16.color12.default.hex}}") ; Brightest cyan
-      (dank-cyan-dark "{{dank16.color13.default.hex}}")   ; Dark cyan
-      (dank-teal "{{dank16.color14.default.hex}}")        ; Dark teal
-      (dank-fg "{{dank16.color7.default.hex}}")           ; Light foreground
-      (dank-gray "{{colors.on_surface_variant.default.hex}}"); Gray
-      (dank-white "{{dank16.color15.default.hex}}")       ; White
+       ;; Enhanced dank16 colors for better syntax highlighting
+       (dank-red "{{dank16.color1.default.hex}}")          ; Bright red
+       (dank-red-alt "{{dank16.color9.default.hex}}")      ; Alternative red
+       (dank-green "{{dank16.color2.default.hex}}")        ; Vibrant green
+       (dank-green-bright "{{dank16.color10.default.hex}}") ; Bright green
+       (dank-yellow "{{dank16.color3.default.hex}}")       ; Warm yellow
+       (dank-yellow-bright "{{dank16.color11.default.hex}}") ; Bright yellow
+       (dank-blue "{{dank16.color4.default.hex}}")         ; Blue-green
+       (dank-magenta "{{dank16.color5.default.hex}}")      ; Teal-magenta
+       (dank-cyan "{{dank16.color6.default.hex}}")         ; Bright cyan
+       (dank-cyan-bright "{{dank16.color12.default.hex}}") ; Brightest cyan
+       (dank-cyan-dark "{{dank16.color13.default.hex}}")   ; Dark cyan
+       (dank-teal "{{dank16.color14.default.hex}}")        ; Dark teal
+       (dank-fg "{{dank16.color7.default.hex}}")           ; Light foreground
+       (dank-gray "{{colors.on_surface_variant.default.hex}}"); Gray
+       (dank-white "{{dank16.color15.default.hex}}")       ; White
 
-      ;; Map success colors to green
-      (success "{{dank16.color2.default.hex}}")
-      (on-success "{{colors.on_tertiary.default.hex}}")
-      (success-container "{{colors.tertiary_container.default.hex}}")
-      (on-success-container "{{colors.on_tertiary_container.default.hex}}")
+       ;; Map success colors to green
+       (success "{{dank16.color2.default.hex}}")
+       (on-success "{{colors.on_tertiary.default.hex}}")
+       (success-container "{{colors.tertiary_container.default.hex}}")
+       (on-success-container "{{colors.on_tertiary_container.default.hex}}")
 
-      ;; Map fixed colors
-      (primary-fixed "{{colors.primary_fixed.default.hex}}")
-      (primary-fixed-dim "{{colors.primary_fixed_dim.default.hex}}")
-      (secondary-fixed "{{colors.secondary_fixed.default.hex}}")
-      (secondary-fixed-dim "{{colors.secondary_fixed_dim.default.hex}}")
-      (tertiary-fixed "{{colors.tertiary_fixed.default.hex}}")
-      (tertiary-fixed-dim "{{colors.tertiary_fixed_dim.default.hex}}")
-      (on-primary-fixed "{{colors.on_primary_fixed.default.hex}}")
-      (on-primary-fixed-variant "{{colors.on_primary_fixed_variant.default.hex}}")
-      (on-secondary-fixed "{{colors.on_secondary_fixed.default.hex}}")
-      (on-secondary-fixed-variant "{{colors.on_secondary_fixed_variant.default.hex}}")
-      (on-tertiary-fixed "{{colors.on_tertiary_fixed.default.hex}}")
-      (on-tertiary-fixed-variant "{{colors.on_tertiary_fixed_variant.default.hex}}")
+       ;; Map fixed colors
+       (primary-fixed "{{colors.primary_fixed.default.hex}}")
+       (primary-fixed-dim "{{colors.primary_fixed_dim.default.hex}}")
+       (secondary-fixed "{{colors.secondary_fixed.default.hex}}")
+       (secondary-fixed-dim "{{colors.secondary_fixed_dim.default.hex}}")
+       (tertiary-fixed "{{colors.tertiary_fixed.default.hex}}")
+       (tertiary-fixed-dim "{{colors.tertiary_fixed_dim.default.hex}}")
+       (on-primary-fixed "{{colors.on_primary_fixed.default.hex}}")
+       (on-primary-fixed-variant "{{colors.on_primary_fixed_variant.default.hex}}")
+       (on-secondary-fixed "{{colors.on_secondary_fixed.default.hex}}")
+       (on-secondary-fixed-variant "{{colors.on_secondary_fixed_variant.default.hex}}")
+       (on-tertiary-fixed "{{colors.on_tertiary_fixed.default.hex}}")
+       (on-tertiary-fixed-variant "{{colors.on_tertiary_fixed_variant.default.hex}}")
 
-      ;; Map inverse colors
-      (inverse-on-surface "{{colors.inverse_on_surface.default.hex}}")
-      (inverse-primary "{{colors.inverse_primary.default.hex}}")
-      (inverse-surface "{{colors.inverse_surface.default.hex}}")
+       ;; Map inverse colors
+       (inverse-on-surface "{{colors.inverse_on_surface.default.hex}}")
+       (inverse-primary "{{colors.inverse_primary.default.hex}}")
+       (inverse-surface "{{colors.inverse_surface.default.hex}}")
 
-      ;; Terminal colors from dank16
-      (term0 "{{dank16.color0.default.hex}}")
-      (term1 "{{dank16.color1.default.hex}}")
-      (term2 "{{dank16.color2.default.hex}}")
-      (term3 "{{dank16.color3.default.hex}}")
-      (term4 "{{dank16.color4.default.hex}}")
-      (term5 "{{dank16.color5.default.hex}}")
-      (term6 "{{dank16.color6.default.hex}}")
-      (term7 "{{dank16.color7.default.hex}}")
-      (term8 "{{dank16.color8.default.hex}}")
-      (term9 "{{dank16.color9.default.hex}}")
-      (term10 "{{dank16.color10.default.hex}}")
-      (term11 "{{dank16.color11.default.hex}}")
-      (term12 "{{dank16.color12.default.hex}}")
-      (term13 "{{dank16.color13.default.hex}}")
-      (term14 "{{dank16.color14.default.hex}}")
-      (term15 "{{dank16.color15.default.hex}}"))
+       ;; Terminal colors from dank16
+       (term0 "{{dank16.color0.default.hex}}")
+       (term1 "{{dank16.color1.default.hex}}")
+       (term2 "{{dank16.color2.default.hex}}")
+       (term3 "{{dank16.color3.default.hex}}")
+       (term4 "{{dank16.color4.default.hex}}")
+       (term5 "{{dank16.color5.default.hex}}")
+       (term6 "{{dank16.color6.default.hex}}")
+       (term7 "{{dank16.color7.default.hex}}")
+       (term8 "{{dank16.color8.default.hex}}")
+       (term9 "{{dank16.color9.default.hex}}")
+       (term10 "{{dank16.color10.default.hex}}")
+       (term11 "{{dank16.color11.default.hex}}")
+       (term12 "{{dank16.color12.default.hex}}")
+       (term13 "{{dank16.color13.default.hex}}")
+       (term14 "{{dank16.color14.default.hex}}")
+       (term15 "{{dank16.color15.default.hex}}"))
 
   (custom-theme-set-faces
    'dank-emacs-custom
@@ -262,6 +262,25 @@
    `(rainbow-delimiters-depth-9-face ((t (:foreground ,dank-red-alt))))
    `(rainbow-delimiters-mismatched-face ((t (:foreground ,err :weight bold))))
    `(rainbow-delimiters-unmatched-face ((t (:foreground ,err :weight bold))))
+
+   ;; ANSI
+   `(ansi-color-black         ((t (:foreground ,term0))))
+   `(ansi-color-red           ((t (:foreground ,term1))))
+   `(ansi-color-green         ((t (:foreground ,term2))))
+   `(ansi-color-yellow        ((t (:foreground ,term3))))
+   `(ansi-color-blue          ((t (:foreground ,term4))))
+   `(ansi-color-magenta       ((t (:foreground ,term5))))
+   `(ansi-color-cyan          ((t (:foreground ,term6))))
+   `(ansi-color-white         ((t (:foreground ,term7))))
+
+   `(ansi-color-bright-black   ((t (:foreground ,dank-gray))))
+   `(ansi-color-bright-red     ((t (:foreground ,term9))))
+   `(ansi-color-bright-green   ((t (:foreground ,term10))))
+   `(ansi-color-bright-yellow  ((t (:foreground ,term11))))
+   `(ansi-color-bright-blue    ((t (:foreground ,term12))))
+   `(ansi-color-bright-magenta ((t (:foreground ,term13))))
+   `(ansi-color-bright-cyan    ((t (:foreground ,term14))))
+   `(ansi-color-bright-white   ((t (:foreground ,term15))))
 
    ;; Dired
    `(dired-directory ((t (:foreground ,dank-cyan :weight bold))))

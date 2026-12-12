@@ -56,7 +56,6 @@
     };
     zsh = {
       enable = true;
-      # dotDir = "${config.xdg.configHome}/zsh";
       enableCompletion = true;
       enableBashCompletion = true;
       vteIntegration = true;

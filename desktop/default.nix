@@ -30,21 +30,22 @@ nixpkgs.lib.nixosSystem {
                 hash = "sha256-mSz5si52rlWH1HA+pNV/7PEd9JYWQsRTZDG+nY4fWRM=";
               };
             });
-            # vscode-extensions = prev.vscode-extensions // {
-            #   vscjava = prev.vscode-extensions.vscjava // {
-            #     vscode-java-test = buildVscodeMarketplaceExtension {
-            #       mktplcRef = {
-            #         publisher = "vscjava";
-            #         name = "vscode-java-test";
-            #         version = "0.47.0";
-            #         hash = "sha256-UL9sCPstd857xs8KTckpkLPR+UkA1GvjIhE9HFtAJ0s=";
-            #       };
-            #       meta = {
-            #         license = lib.licenses.mit;
-            #       };
-            #     };
-            #   };
-            # };
+            vscode-extensions = prev.vscode-extensions // {
+              vscjava = prev.vscode-extensions.vscjava // {
+                # Install bundle failure ... org.objectweb.asm_9.10.1.jar fix!!!
+                vscode-java-test = buildVscodeMarketplaceExtension {
+                  mktplcRef = {
+                    publisher = "vscjava";
+                    name = "vscode-java-test";
+                    version = "0.47.0";
+                    hash = "sha256-UL9sCPstd857xs8KTckpkLPR+UkA1GvjIhE9HFtAJ0s=";
+                  };
+                  meta = {
+                    license = lib.licenses.mit;
+                  };
+                };
+              };
+            };
             icecream = prev.icecream.overrideAttrs (oldAttrs: {
               patches = (oldAttrs.patches or [ ]) ++ [
                 ./patches/icecream-create-env-nix.patch

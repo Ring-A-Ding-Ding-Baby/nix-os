@@ -26,8 +26,8 @@
       source = pkgs.fetchFromGitHub {
         owner = "Ring-A-Ding-Ding-Baby";
         repo = "hyprdots";
-        rev = "5b08a51f4fa111af0e27c0ad0925a01b144d1d33";
-        hash = "sha256-UlQEZxBACKBhDUiPG3ONFONe/mdCIx3NblGFbbfIVW0=";
+        rev = "a9ef0497eda270bc293fa68350e3f0f33b652a68";
+        hash = "sha256-R2Q/Aekv+OhyAy4pcyrNJDUhsY2OcQlsC/rxbE30yWI=";
       };
       recursive = true;
     };

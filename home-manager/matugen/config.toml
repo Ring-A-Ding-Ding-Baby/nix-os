@@ -1,5 +1,9 @@
 [config]
 
 [templates.dank-emacs-custom]
-input_path = '/home/shrimp/.config/matugen/templates/dank-emacs-custom-theme.el'
-output_path = '/home/shrimp/.config/emacs/themes/dank-emacs-custom-theme.el'
+input_path = '~/.config/matugen/templates/dank-emacs-custom-theme.el'
+output_path = '~/.config/emacs/themes/dank-emacs-custom-theme.el'
+
+[templates.wezterm-custom]
+input_path = '~/.config/matugen/templates/wezterm-custom.toml'
+output_path = '~/.config/wezterm/colors/dank-theme-custom.toml'
